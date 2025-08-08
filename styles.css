@@ -1,0 +1,159 @@
+:root{
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --accent-2: #0ea5a4;
+  --radius: 12px;
+  --container: 1100px;
+  --gap: 1.25rem;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#0f172a;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* layout container */
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:1.25rem;
+}
+
+/* header */
+.site-header{
+  background:transparent;
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(6px);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.brand{
+  text-decoration:none;
+  font-weight:600;
+  color: #0f172a;
+  font-size:1.05rem;
+}
+.brand strong{color:var(--accent)}
+
+/* nav */
+.nav{
+  display:flex;
+  gap:1rem;
+  align-items:center;
+}
+.nav a{ text-decoration:none; color:var(--muted); padding:0.35rem 0.5rem; border-radius:8px; font-size:0.95rem;}
+.nav a.cta{ background:var(--accent); color:white; padding:0.45rem 0.75rem; font-weight:600}
+.nav-toggle{display:none; background:transparent; border:0; font-size:1.2rem}
+
+/* hero */
+.hero{
+  padding:3rem 0;
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:2rem;
+  align-items:start;
+  align-content:center;
+}
+.hero-text h1{
+  margin:0 0 0.6rem;
+  font-size:2rem;
+  line-height:1.12;
+}
+.hero-text p{ color:var(--muted); margin:0 0 1rem; max-width:54ch;}
+.btn{
+  display:inline-block;
+  text-decoration:none;
+  background:var(--accent);
+  color:white;
+  padding:0.6rem 0.9rem;
+  border-radius:10px;
+  font-weight:600;
+}
+.btn.ghost{ background:transparent; color:var(--accent); border:1px solid rgba(37,99,235,0.12)}
+.small-btn{ display:inline-block; margin-top:0.5rem; text-decoration:none; font-size:0.9rem; color:var(--accent)}
+
+/* hero card */
+.hero-card{
+  background:linear-gradient(180deg,#fff,#f6fbff);
+  border-radius:var(--radius);
+  box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+  overflow:hidden;
+}
+.card-top{ background:var(--accent-2); color:white; padding:0.65rem 0.85rem; font-weight:700}
+.card-body{ padding:1rem; }
+.card-body h3{ margin:0 0 0.4rem; font-size:1.05rem}
+.card-body p{ margin:0 0.6rem; color:var(--muted); font-size:0.95rem}
+
+/* cards section */
+.cards-section{ padding:2rem 0; }
+.section-title{ margin:0 0 1rem; font-size:1.25rem}
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+  gap:1rem;
+}
+.card{
+  background:var(--card);
+  padding:1rem;
+  border-radius:12px;
+  box-shadow: 0 4px 14px rgba(2,6,23,0.04);
+}
+.card h3{ margin:0 0 0.5rem; font-size:1.05rem}
+.card-link{ color:var(--accent); text-decoration:none; font-weight:600; font-size:0.95rem}
+
+/* projects */
+.projects-section{ padding:1.5rem 0;}
+.projects-list{ display:flex; gap:1rem; flex-wrap:wrap;}
+.project{
+  background:linear-gradient(180deg,#fff,#fafcff);
+  padding:0.9rem;
+  border-radius:10px;
+  min-width:220px;
+  box-shadow: 0 4px 10px rgba(2,6,23,0.03);
+}
+
+/* about */
+.about-section{ padding:2rem 0; color:var(--muted) }
+.about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:1rem}
+.about-grid ul{ margin:0; padding-left:1.15rem }
+
+/* subscribe form */
+.subscribe-form{ display:flex; gap:0.5rem; margin-top:0.6rem; align-items:center; flex-wrap:wrap}
+.subscribe-form input{
+  padding:0.6rem 0.8rem;
+  border-radius:8px;
+  border:1px solid #e6eef8;
+  min-width:220px;
+}
+.subscribe-form button{ border:0; cursor:pointer}
+
+/* footer */
+.site-footer{ padding:1.25rem 0; color:var(--muted)}
+.footer-inner{ display:flex; gap:1rem; justify-content:space-between; align-items:center}
+
+/* responsive */
+@media (max-width:900px){
+  .hero-inner{ grid-template-columns:1fr; }
+  .nav{ display:none }
+  .nav-toggle{ display:block }
+  .about-grid{ grid-template-columns:1fr; }
+  .footer-inner{ flex-direction:column; gap:0.6rem; align-items:flex-start }
+}
